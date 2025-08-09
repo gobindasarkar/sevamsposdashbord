@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sevamspos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .single-card {
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #1f8fff;
+            background-color: #1f8fff33;
+        }
+
+        .single-card.primary-color {
+            border: 1px solid #35e375;
+            background-color: #b7f1cd66;
+        }
+
+        .single-card.warning-color {
+            border: 1px solid #f6ae31;
+            background-color: #fff0d7;
+        }
+
+        .single-card .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .single-card .card-top h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f8fff;
+        }
+
+        .single-card .card-top i {
+            font-size: 20px;
+            color: #1f8fff;
+        }
+
+        .single-card.primary-color .card-top h3 {
+            color: #35e375;
+        }
+
+        .single-card.primary-color .card-top i {
+            color: #35e375;
+        }
+
+        .single-card.warning-color .card-top h3 {
+            color: #f6ae31;
+        }
+
+        .single-card.warning-color .card-top i {
+            color: #f6ae31;
+        }
+
+        .single-card .card-botttom h2 {
+            margin-bottom: 6px;
+            font-size: 30px;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        .single-card .card-botttom p {
+            margin: 0;
+            font-size: 14px;
+            color: #1dd762;
+        }
+
+        .single-card .card-botttom p span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            background-color: #56A2F4;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .mt-24 {
+            margin-top: 24px;
+        }
+
+        .mb-24 {
+            margin-bottom: 24px;
+        }
+
+        .section-card-wrap {
+            padding: 24px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            border: 1px solid #e0dde4;
+            height: 100%;
+        }
+
+        .section-card-wrap .section-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .section-card-wrap .section-card-head h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .section-card-wrap .section-card-head span {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 400;
+            color: #000000;
+            background-color: #f2f0f5cc;
+            border-radius: 50px;
+            padding: 2px 8px;
+            border: 1px solid #e0dde4;
+        }
+
+        .chart-wrap {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .online-order .total-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f8fff;
+        }
+
+        .online-orders-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .online-orders-list .single-order {
+            margin-bottom: 12px;
+        }
+
+        .online-orders-list .single-order:last-child {
+            margin-bottom: 0;
+        }
+
+        .online-orders-list .single-order .order-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            line-height: 1.2;
+            font-weight: 500;
+            color: #000000;
+            margin-bottom: 6px;
+        }
+
+        .online-orders-list .single-order .order-top .order-top-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .online-orders-list .single-order .order-top .order-top-left .bulet {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #1f8fff;
+            margin-right: 5px;
+        }
+
+        .online-orders-list .single-order .order-top-right h4 {
+            margin: 0;
+        }
+
+        .online-orders-list .single-order .order-top-right span {
+            font-size: 12px;
+            font-weight: 400;
+            color: #736a7c;
+        }
+
+        .total-revenue .today-revenue-top {
+            margin-bottom: 15px;
+        }
+
+        .total-revenue .today-revenue-top .total-revenue-price {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 700;
+            color: #1f8fff;
+        }
+
+        .total-revenue .today-revenue-top p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 400;
+            color: #736a7c;
+        }
+
+        .total-revenue .total-revenue-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .total-revenue .total-revenue-list .single-order {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #1dd762;
+            background-color: #1dd7621a;
+            border-radius: 8px;
+        }
+
+        .total-revenue .total-revenue-list .single-order.unbilled-orders {
+            border: 1px solid #f6ae31;
+            background-color: #f6ae3133;
+        }
+
+        .total-revenue .total-revenue-list .single-order .order-left {
+            display: flex;
+            align-items: center;
+            grid-column-gap: 5px;
+        }
+
+        .total-revenue .total-revenue-list .single-order .order-left i {
+            color: #1dd762;
+        }
+
+        .total-revenue .total-revenue-list .single-order.unbilled-orders .order-left i {
+            color: #f6ae31;
+        }
+
+        .total-revenue .total-revenue-list .single-order .order-left .order-info {
+            flex: 1;
+        }
+
+        .total-revenue .total-revenue-list .single-order .order-left .order-info .order-title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #000000;
+        }
+
+        .total-revenue .total-revenue-list .single-order .order-left .order-info .order-offer {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 400;
+            color: #736a7c;
+        }
+
+        .total-revenue .total-revenue-list .single-order .order-right .order-price {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1dd762;
+        }
+
+        .total-revenue .total-revenue-list .single-order .order-right .order-status {
+            display: inline-block;
+            padding: 1px 8px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 400;
+            color: #1dd762;
+            border: 1px solid #1dd762;
+        }
+
+        .total-revenue .total-revenue-list .single-order.unbilled-orders .order-right .order-price {
+            color: #f6ae31;
+        }
+
+        .total-revenue .total-revenue-list .single-order.unbilled-orders .order-right .order-status {
+            color: #f6ae31;
+            border: 1px solid #f6ae31;
+        }
+
+        .fund-payments-collections .total-price {
+            margin-bottom: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1f8fff;
+        }
+
+        .fund-payments-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .fund-payments-list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 400;
+            color: #736a7c;
+            margin-bottom: 10px;
+        }
+
+        .fund-payments-list li .fund-payments-info {
+            flex: 1;
+            text-align: right;
+        }
+
+        .fund-payments-list li h4 {
+            font-size: 14px;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .fund-payments-list li .fund-payments-info h4 {
+            font-weight: 500;
+            color: #000000;
+        }
+
+        .fund-payments-list li .fund-payments-info p {
+            margin: 0;
+            font-size: 12px;
+        }
+
+        .fund-payments-collections .payment-method {
+            display: flex;
+            grid-gap: 12px;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #e0dde4;
+        }
+
+        .fund-payments-collections .payment-method .single-payment {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: #f5f4f6;
+            text-align: center;
+        }
+
+        .fund-payments-collections .payment-method .single-payment span {
+            display: block;
+            font-size: 14px;
+            font-weight: 400;
+            text-transform: capitalize;
+            color: #736a7c;
+        }
+
+        .fund-payments-collections .payment-method .single-payment h3 {
+            margin-top: 5px;
+            margin-bottom: 0;
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: capitalize;
+            color: #000000;
+        }
+
+        .selling-product .item-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .selling-product .item-list .single-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: #f5f4f6;
+            border: none;
+            margin-bottom: 12px;
+        }
+
+        .selling-product .item-list .single-item .item-left {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            grid-column-gap: 8px;
+        }
+
+        .selling-product .item-list .single-item .item-left .item-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .selling-product .item-list .single-item .item-left .item-info {
+            flex: 1;
+        }
+
+        .selling-product .item-list .single-item .item-left .item-info h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #000000;
+            margin-top: 0;
+            margin-bottom: 3px;
+        }
+
+        .selling-product .item-list .single-item .item-left .item-info .item-sold {
+            display: flex;
+            align-items: center;
+            grid-column-gap: 5px;
+        }
+
+        .selling-product .item-list .single-item .item-left .item-info .item-sold .category {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 400;
+            color: #000000;
+            background-color: #f2f0f5cc;
+            border-radius: 50px;
+            padding: 1px 7px;
+            border: 1px solid #e0dde4;
+        }
+
+        .selling-product .item-list .single-item .item-left .item-info .item-sold .cold-count {
+            display: inline-block;
+            color: #736a7c;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        .selling-product .item-list .single-item .item-right {
+            text-align: right;
+        }
+
+        .selling-product .item-list .single-item .item-right h4 {
+            margin-top: 0;
+            margin-bottom: 2px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #000000;
+        }
+
+        .selling-product .item-list .single-item .item-right span {
+            display: block;
+            color: #736a7c;
+            font-size: 12px;
+            line-height: 1;
+            font-weight: 400;
+        }
+
+        .kitchen-peak-hours .kitchen-peak-hours-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .kitchen-peak-hours .kitchen-peak-hours-top h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .kitchen-peak-hours .kitchen-peak-hours-body h2 {
+            margin-bottom: 0;
+            font-size: 30px;
+            font-weight: 700;
+            color: #000000;
+        }
+
+        .kitchen-peak-hours .kitchen-peak-hours-body p {
+            margin-bottom: 0;
+            font-size: 14px;
+            font-weight: 400;
+            color: #736a7c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-card-section mt-24 mb-24 mt-24">
+        <div class="container-fluid">
+            <div class="row gy-4">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="single-card">
+                        <div class="card-top">
+                            <h3>Today's Revenue</h3>
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                        </div>
+                        <div class="card-botttom">
+                            <h2>₹1,28,400</h2>
+                            <p><span>↗</span> Billed: ₹85,200 | Unbilled: ₹43,200</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="single-card primary-color">
+                        <div class="card-top">
+                            <h3>Active Tables</h3>
+                            <i class="fa-regular fa-user"></i>
+                        </div>
+                        <div class="card-botttom">
+                            <h2>18/40</h2>
+                            <p>45% occupancy</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="single-card primary-color">
+                        <div class="card-top">
+                            <h3>Total Orders</h3>
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <div class="card-botttom">
+                            <h2>247</h2>
+                            <p><span>↗</span> +8.2% from yesterday</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="single-card warning-color">
+                        <div class="card-top">
+                            <h3>Avg Order Value</h3>
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                        </div>
+                        <div class="card-botttom">
+                            <h2>₹520</h2>
+                            <p><span>↗</span> +5.1% from yesterday</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mb-24">
+        <div class="container-fluid">
+            <div class="row gy-4">
+                <div class="col-lg-6">
+                    <div class="section-card-wrap">
+                        <div class="section-card-head">
+                            <h3>Today's Revenue</h3>
+                        </div>
+                        <div class="section-card-body">
+                            <div class="chart-wrap">
+                                <div id="areaSalesDonutChart"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="section-card-wrap">
+                        <div class="section-card-head">
+                            <h3>Table Status</h3>
+                            <span class="card-badge">40 Total</span>
+                        </div>
+                        <div class="section-card-body">
+                            <div class="chart-wrap">
+                                <div id="statusPieChart"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mb-24">
+        <div class="container-fluid">
+            <div class="row gy-4">
+                <div class="col-lg-12">
+                    <div class="section-card-wrap">
+                        <div class="section-card-head">
+                            <h3>Weekly Sales Trend</h3>
+                        </div>
+                        <div class="section-card-body">
+                            <div id="weeklySalesChart"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mb-24">
+        <div class="container-fluid">
+            <div class="row gy-4">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="section-card-wrap online-order">
+                        <div class="section-card-head">
+                            <h3>Online Orders</h3>
+                            <span class="card-badge">117 Today</span>
+                        </div>
+                        <div class="section-card-body">
+                            <h3 class="total-price">₹47,700</h3>
+                            <ul class="online-orders-list">
+                                <li class="single-order">
+                                    <div class="order-top">
+                                        <div class="order-top-left">
+                                            <span class="bulet" style="background-color: #ef4444;"></span>
+                                            <span>Zomato</span>
+                                        </div>
+                                        <div class="order-top-right">
+                                            <h4>₹18,500</h4>
+                                            <span>45 orders</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress" role="progressbar" aria-label="Basic example"
+                                        aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="height: 6px">
+                                        <div class="progress-bar w-75" style="width: 75%;"></div>
+                                    </div>
+                                </li>
+                                <li class="single-order">
+                                    <div class="order-top">
+                                        <div class="order-top-left">
+                                            <span class="bulet" style="background-color: #f97316;"></span>
+                                            <span>Swiggy</span>
+                                        </div>
+                                        <div class="order-top-right">
+                                            <h4>₹18,500</h4>
+                                            <span>45 orders</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress" role="progressbar" aria-label="Basic example"
+                                        aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" style="height: 6px">
+                                        <div class="progress-bar w-55" style="width: 55%;"></div>
+                                    </div>
+                                </li>
+                                <li class="single-order">
+                                    <div class="order-top">
+                                        <div class="order-top-left">
+                                            <span class="bulet" style="background-color: #3b82f6;"></span>
+                                            <span>Website</span>
+                                        </div>
+                                        <div class="order-top-right">
+                                            <h4>₹18,500</h4>
+                                            <span>45 orders</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress" role="progressbar" aria-label="Basic example"
+                                        aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" style="height: 6px">
+                                        <div class="progress-bar w-20" style="width: 20%;"></div>
+                                    </div>
+                                </li>
+                                <li class="single-order">
+                                    <div class="order-top">
+                                        <div class="order-top-left">
+                                            <span class="bulet" style="background-color: #22c55e;"></span>
+                                            <span>Others</span>
+                                        </div>
+                                        <div class="order-top-right">
+                                            <h4>₹18,500</h4>
+                                            <span>45 orders</span>
+                                        </div>
+                                    </div>
+                                    <div class="progress" role="progressbar" aria-label="Basic example"
+                                        aria-valuenow="10" aria-valuemin="0" aria-valuemax="100" style="height: 6px">
+                                        <div class="progress-bar w-10" style="width: 10%;"></div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="section-card-wrap total-revenue">
+                        <div class="section-card-head">
+                            <h3><i class="fa-solid fa-indian-rupee-sign" style="color: #1f8fff;"></i> Total Revenue</h3>
+                        </div>
+                        <div class="section-card-body">
+                            <div class="today-revenue-top text-center">
+                                <h3 class="total-revenue-price">₹47,700</h3>
+                                <p>Today's Total Revenue</p>
+                            </div>
+                            <ul class="total-revenue-list">
+                                <li class="single-order">
+                                    <div class="order-left">
+                                        <i class="fa-regular fa-circle-check"></i>
+                                        <div class="order-info">
+                                            <h4 class="order-title">Billed Orders</h4>
+                                            <p class="order-offer">66.4% of total</p>
+                                        </div>
+                                    </div>
+                                    <div class="order-right">
+                                        <h4 class="order-price">₹18,500</h4>
+                                        <span class="order-status">Collected</span>
+                                    </div>
+                                </li>
+                                <li class="single-order unbilled-orders">
+                                    <div class="order-left">
+                                        <i class="fa-regular fa-clock"></i>
+                                        <div class="order-info">
+                                            <h4 class="order-title">Unbilled Orders</h4>
+                                            <p class="order-offer">33.6% of total</p>
+                                        </div>
+                                    </div>
+                                    <div class="order-right">
+                                        <h4 class="order-price">₹43,200</h4>
+                                        <span class="order-status">Pending</span>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="75"
+                                aria-valuemin="0" aria-valuemax="100" style="height: 6px; background-color: #f6ae31;">
+                                <div class="progress-bar w-75" style="width: 75%; background-color: #1dd762;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="section-card-wrap fund-payments-collections">
+                        <div class="section-card-head">
+                            <h3><i class="fa-solid fa-arrow-up" style="color: #1dd762;"></i> Fund Collections </h3>
+                        </div>
+                        <div class="section-card-body">
+                            <h3 class="total-price">₹47,700</h3>
+                            <div class="payment-method">
+                                <div class="single-payment">
+                                    <span>Cash</span>
+                                    <h3>₹35,000</h3>
+                                </div>
+                                <div class="single-payment">
+                                    <span>Bank</span>
+                                    <h3>₹35,000</h3>
+                                </div>
+                            </div>
+                            <ul class="fund-payments-list">
+                                <li>
+                                    <h4>Food Sales</h4>
+                                    <div class="fund-payments-info">
+                                        <h4>₹70,000</h4>
+                                        <p>Cash: ₹25,000 | Bank: ₹45,000</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <h4>Food Sales</h4>
+                                    <div class="fund-payments-info">
+                                        <h4>₹70,000</h4>
+                                        <p>Cash: ₹25,000 | Bank: ₹45,000</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <h4>Food Sales</h4>
+                                    <div class="fund-payments-info">
+                                        <h4>₹70,000</h4>
+                                        <p>Cash: ₹25,000 | Bank: ₹45,000</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="section-card-wrap fund-payments-collections">
+                        <div class="section-card-head">
+                            <h3><i class="fa-solid fa-arrow-down" style="color: #ef4343;"></i> Payments </h3>
+                        </div>
+                        <div class="section-card-body">
+                            <h3 class="total-price">₹47,700</h3>
+                            <div class="payment-method">
+                                <div class="single-payment">
+                                    <span>Cash</span>
+                                    <h3>₹35,000</h3>
+                                </div>
+                                <div class="single-payment">
+                                    <span>Bank</span>
+                                    <h3>₹35,000</h3>
+                                </div>
+                            </div>
+                            <ul class="fund-payments-list">
+                                <li>
+                                    <h4>Food Sales</h4>
+                                    <div class="fund-payments-info">
+                                        <h4>₹70,000</h4>
+                                        <p>Cash: ₹25,000 | Bank: ₹45,000</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <h4>Food Sales</h4>
+                                    <div class="fund-payments-info">
+                                        <h4>₹70,000</h4>
+                                        <p>Cash: ₹25,000 | Bank: ₹45,000</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <h4>Food Sales</h4>
+                                    <div class="fund-payments-info">
+                                        <h4>₹70,000</h4>
+                                        <p>Cash: ₹25,000 | Bank: ₹45,000</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mb-24">
+        <div class="container-fluid">
+            <div class="row gy-4">
+                <div class="col-lg-6">
+                    <div class="section-card-wrap selling-product">
+                        <div class="section-card-head">
+                            <h3><i class="fa-solid fa-arrow-trend-up" style="color: #1dd762; margin-right: 5px;"></i>
+                                Highest Selling Products</h3>
+                        </div>
+                        <ul class="item-list">
+                            <li class="single-item">
+                                <div class="item-left">
+                                    <img class="item-thumb"
+                                        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=200&fit=crop"
+                                        alt="item thumb">
+                                    <div class="item-info">
+                                        <h3>Butter Chicken</h3>
+                                        <div class="item-sold">
+                                            <span class="category">Main Course</span>
+                                            <span class="cold-count">78 sold</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-right">
+                                    <h4>₹12,400</h4>
+                                    <span>#2</span>
+                                </div>
+                            </li>
+                            <li class="single-item">
+                                <div class="item-left">
+                                    <img class="item-thumb"
+                                        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=200&fit=crop"
+                                        alt="item thumb">
+                                    <div class="item-info">
+                                        <h3>Butter Chicken</h3>
+                                        <div class="item-sold">
+                                            <span class="category">Main Course</span>
+                                            <span class="cold-count">78 sold</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-right">
+                                    <h4>₹12,400</h4>
+                                    <span>#2</span>
+                                </div>
+                            </li>
+                            <li class="single-item">
+                                <div class="item-left">
+                                    <img class="item-thumb"
+                                        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=200&fit=crop"
+                                        alt="item thumb">
+                                    <div class="item-info">
+                                        <h3>Butter Chicken</h3>
+                                        <div class="item-sold">
+                                            <span class="category">Main Course</span>
+                                            <span class="cold-count">78 sold</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-right">
+                                    <h4>₹12,400</h4>
+                                    <span>#2</span>
+                                </div>
+                            </li>
+                            <li class="single-item">
+                                <div class="item-left">
+                                    <img class="item-thumb"
+                                        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=200&fit=crop"
+                                        alt="item thumb">
+                                    <div class="item-info">
+                                        <h3>Butter Chicken</h3>
+                                        <div class="item-sold">
+                                            <span class="category">Main Course</span>
+                                            <span class="cold-count">78 sold</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-right">
+                                    <h4>₹12,400</h4>
+                                    <span>#2</span>
+                                </div>
+                            </li>
+                            <li class="single-item">
+                                <div class="item-left">
+                                    <img class="item-thumb"
+                                        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=200&fit=crop"
+                                        alt="item thumb">
+                                    <div class="item-info">
+                                        <h3>Butter Chicken</h3>
+                                        <div class="item-sold">
+                                            <span class="category">Main Course</span>
+                                            <span class="cold-count">78 sold</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-right">
+                                    <h4>₹12,400</h4>
+                                    <span>#2</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="section-card-wrap selling-product">
+                        <div class="section-card-head">
+                            <h3><i class="fa-solid fa-arrow-trend-down" style="color: #ef4343; margin-right: 5px;"></i>
+                                Lowest Selling Products</h3>
+                        </div>
+                        <ul class="item-list">
+                            <li class="single-item">
+                                <div class="item-left">
+                                    <img class="item-thumb"
+                                        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=200&fit=crop"
+                                        alt="item thumb">
+                                    <div class="item-info">
+                                        <h3>Butter Chicken</h3>
+                                        <div class="item-sold">
+                                            <span class="category">Main Course</span>
+                                            <span class="cold-count">78 sold</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-right">
+                                    <h4>₹12,400</h4>
+                                    <span>#2</span>
+                                </div>
+                            </li>
+                            <li class="single-item">
+                                <div class="item-left">
+                                    <img class="item-thumb"
+                                        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=200&fit=crop"
+                                        alt="item thumb">
+                                    <div class="item-info">
+                                        <h3>Butter Chicken</h3>
+                                        <div class="item-sold">
+                                            <span class="category">Main Course</span>
+                                            <span class="cold-count">78 sold</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-right">
+                                    <h4>₹12,400</h4>
+                                    <span>#2</span>
+                                </div>
+                            </li>
+                            <li class="single-item">
+                                <div class="item-left">
+                                    <img class="item-thumb"
+                                        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=200&fit=crop"
+                                        alt="item thumb">
+                                    <div class="item-info">
+                                        <h3>Butter Chicken</h3>
+                                        <div class="item-sold">
+                                            <span class="category">Main Course</span>
+                                            <span class="cold-count">78 sold</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-right">
+                                    <h4>₹12,400</h4>
+                                    <span>#2</span>
+                                </div>
+                            </li>
+                            <li class="single-item">
+                                <div class="item-left">
+                                    <img class="item-thumb"
+                                        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=200&fit=crop"
+                                        alt="item thumb">
+                                    <div class="item-info">
+                                        <h3>Butter Chicken</h3>
+                                        <div class="item-sold">
+                                            <span class="category">Main Course</span>
+                                            <span class="cold-count">78 sold</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-right">
+                                    <h4>₹12,400</h4>
+                                    <span>#2</span>
+                                </div>
+                            </li>
+                            <li class="single-item">
+                                <div class="item-left">
+                                    <img class="item-thumb"
+                                        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=200&h=200&fit=crop"
+                                        alt="item thumb">
+                                    <div class="item-info">
+                                        <h3>Butter Chicken</h3>
+                                        <div class="item-sold">
+                                            <span class="category">Main Course</span>
+                                            <span class="cold-count">78 sold</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="item-right">
+                                    <h4>₹12,400</h4>
+                                    <span>#2</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mb-24">
+        <div class="container-fluid">
+            <div class="row gy-4">
+                <div class="col-lg-6">
+                    <div class="section-card-wrap kitchen-peak-hours">
+                        <div class="kitchen-peak-hours-top">
+                            <h3>Kitchen Efficiency</h3>
+                            <i class="fa-solid fa-utensils" style="color: #de2bae;"></i>
+                        </div>
+                        <div class="kitchen-peak-hours-body">
+                            <h2>12.5 min</h2>
+                            <p>Avg preparation time</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="section-card-wrap kitchen-peak-hours">
+                        <div class="kitchen-peak-hours-top">
+                            <h3>Peak Hours</h3>
+                            <i class="fa-regular fa-clock" style="color: #02a2f2;"></i>
+                        </div>
+                        <div class="kitchen-peak-hours-body">
+                            <h2>7-9 PM</h2>
+                            <p>Today's busiest time</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- js file star there  -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script>
+        // areaSalesDonutChart
+        const salesData = {
+            areas: ['Dining Hall', 'Terrace', 'Garden', 'Bar Area', 'Private Rooms'],
+            values: [35000, 22000, 18000, 27000, 15000]
+        };
+        const areaSalesDonutChartoptions = {
+            chart: {
+                type: 'donut',
+                width: 400,
+            },
+            series: salesData.values,
+            labels: salesData.areas,
+
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return "₹" + val.toLocaleString();
+                    }
+                }
+            },
+            dataLabels: {
+                enabled: false,
+                formatter: function (val, opts) {
+                    return opts.w.config.series[opts.seriesIndex] + " ₹";
+                }
+            },
+            legend: {
+                position: 'bottom'
+            },
+            responsive: [{
+                breakpoint: 480,
+                options: {
+                    chart: {
+                        width: 260
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }]
+        };
+        const areaSalesDonutChartchart = new ApexCharts(document.querySelector("#areaSalesDonutChart"), areaSalesDonutChartoptions);
+        areaSalesDonutChartchart.render();
+        // statusPieChart
+        const statusPieChartData = {
+            series: [44, 55, 13, 43],
+
+            chart: {
+                type: 'pie',
+                width: 400,
+            },
+
+            labels: ['Occupied', 'Reserved', 'Available', 'Cleaning'],
+
+            dataLabels: {
+                enabled: false,
+                formatter: function (val, opts) {
+                    return opts.w.config.series[opts.seriesIndex];
+                }
+            },
+
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val + ' table';
+                    }
+                }
+            },
+
+            legend: {
+                position: 'bottom'
+            },
+            responsive: [{
+                breakpoint: 480,
+                options: {
+                    chart: {
+                        width: 260
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }]
+        };
+        const statusPieChart = new ApexCharts(document.querySelector("#statusPieChart"), statusPieChartData);
+        statusPieChart.render();
+        // weeklySalesChartchart
+        function formatRupees(value) {
+            if (value >= 1000) {
+                return '₹' + (value / 1000).toFixed(1).replace('.0', '') + 'k';
+            }
+            return '₹' + value;
+        }
+        const weeklySalesChartoptions = {
+            chart: {
+                type: 'bar',
+                height: 350,
+                toolbar: {
+                    show: false,
+                }
+            },
+
+            series: [{
+                name: 'Sales',
+                data: [800, 2300, 1800, 900, 3000, 2700, 1500]
+            }],
+            xaxis: {
+                categories: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+
+            },
+            yaxis: {
+                labels: {
+                    formatter: formatRupees
+                }
+            },
+            tooltip: {
+                y: {
+                    formatter: formatRupees
+                }
+            },
+            dataLabels: {
+                enabled: false,
+                formatter: formatRupees
+            }
+        };
+        const weeklySalesChartchart = new ApexCharts(document.querySelector("#weeklySalesChart"), weeklySalesChartoptions);
+        weeklySalesChartchart.render();
+    </script>
+</body>
+
+</html>
